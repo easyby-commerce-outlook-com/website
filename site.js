@@ -1,7 +1,8 @@
 /* Beweging op de website: rapportbladen komen op, cijfers tellen op, balken,
- * streepjes en de tijdlijn lopen vol. Elke keer dat een onderdeel opnieuw in
- * beeld komt, speelt de animatie opnieuw. Zonder JavaScript, of met een
- * voorkeur voor minder beweging, staat alles direct in de eindstand. */
+ * streepjes en de tijdlijn lopen vol. Elke animatie speelt één keer af, de
+ * eerste keer dat een onderdeel in beeld komt; daarna blijft het staan. Zonder
+ * JavaScript, of met een voorkeur voor minder beweging, staat alles direct in
+ * de eindstand. */
 (function () {
   if (!('IntersectionObserver' in window)) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
@@ -48,10 +49,8 @@
         el.classList.add('is-in');
         if (el.classList.contains('r-sheet')) el.querySelectorAll('.r-figure').forEach(telOp);
         if (el.classList.contains('stat')) el.querySelectorAll('.stat__getal').forEach(telOp);
-      } else if (!item.isIntersecting) {
-        // Helemaal uit beeld: terug naar de beginstand, zodat het opnieuw speelt.
-        el.classList.remove('is-in');
-        terug(el);
+        // Eén keer afspelen: daarna niet meer volgen.
+        io.unobserve(el);
       }
     });
   }, { threshold: [0, 0.15] });
