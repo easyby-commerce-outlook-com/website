@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Over EasyBY</title>
   <meta name="description" content="EasyBY V.O.F.: twee vennoten die ondernemers helpen met automatisering en AI-vindbaarheid. Online, door heel Nederland.">
+  <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <!-- Meting zonder cookies (GoatCounter, dashboard: easyby.goatcounter.com). Leeg = geen meting. -->
@@ -49,11 +50,17 @@
   </header>
 
   <main>
-    <section class="intro">
-      <div class="container">
-        <span class="label label--green eyebrow">Over ons</span>
-        <h1>Wij maken de verbinding tussen AI en jouw bedrijf</h1>
-        <p class="lead">EasyBY V.O.F. bestaat uit twee vennoten. We zoeken uit waar ondernemers tijd en klanten laten liggen, en lossen dat op.</p>
+    <section class="intro intro--foto">
+      <div class="container intro__grid">
+        <div>
+          <span class="label label--green eyebrow">Over ons</span>
+          <h1>Wij maken de verbinding tussen AI en jouw bedrijf</h1>
+          <p class="lead">EasyBY V.O.F. bestaat uit twee vennoten. We zoeken uit waar ondernemers tijd en klanten laten liggen, en lossen dat op.</p>
+        </div>
+        <figure class="intro__foto">
+          <img src="beeld/over-ons-kantoor-1200.webp" srcset="beeld/over-ons-kantoor-720.webp 720w, beeld/over-ons-kantoor-1200.webp 1200w" sizes="(max-width: 60rem) 100vw, 50vw" width="1200" height="675" alt="Een modern kantoorgebouw met een glazen gevel aan een Nederlandse straat met bomen en fietsen" fetchpriority="high">
+          <figcaption>Sfeerbeeld</figcaption>
+        </figure>
       </div>
     </section>
 
@@ -97,12 +104,18 @@
           <p>Een vraag, of wil je kennismaken? Mail of bel ons.</p>
         </div>
         <!-- MOCK: contactgegevens zijn voorbeeldwaarden -->
-        <dl class="tile contact">
+        <div class="tile visitekaartje">
+          <div class="visitekaartje__kop">
+            <img src="beeldmerk.svg" width="64" height="64" alt="">
+            <div><span class="wordmark">Easy<span>BY</span></span><span class="visitekaartje__slogan">Minder regelen. Meer ondernemen.</span></div>
+          </div>
+        <dl class="contact">
           <dt><span class="nobr">E-mail</span></dt><dd><a href="mailto:hallo@easy-by.nl">hallo@easy-by.nl</a></dd>
           <dt>Telefoon</dt><dd><a href="tel:+31600000000">06 00 00 00 00</a></dd>
           <dt>Bedrijf</dt><dd>EasyBY V.O.F.</dd>
           <dt>KvK</dt><dd>96182245</dd>
         </dl>
+        </div>
       </div>
     </section>
 
@@ -124,7 +137,7 @@
     <div class="container">
       <div class="footer__grid footer__grid--4">
         <div>
-          <a class="wordmark" href="index.html" aria-label="EasyBY, naar de voorpagina">Easy<span>BY</span></a>
+          <a class="merk" href="index.html" aria-label="EasyBY, naar de voorpagina"><img src="beeldmerk.svg" width="32" height="32" alt=""><span class="wordmark">Easy<span>BY</span></span></a>
           <p>Minder regelen. Meer ondernemen.</p>
           <!-- MOCK: contactgegevens zijn voorbeeldwaarden -->
           <p class="footer__contact"><a href="mailto:hallo@easy-by.nl">hallo@easy-by.nl</a><br><a href="tel:+31600000000">06 00 00 00 00</a></p>
