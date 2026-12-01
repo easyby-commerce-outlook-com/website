@@ -17,7 +17,8 @@ Statische HTML en CSS, zonder build-stap of server-code.
 | `archief/` | Weggehaalde blokken om later terug te zetten (geen pagina's van de site). Nu: `waarom-nu.html` |
 | `404.html` | Pagina voor adressen die niet bestaan (absolute paden, want GitHub Pages toont hem op elk adres) |
 | `beeld/` | Foto's voor de site (WebP, in twee formaten) |
-| `favicon.svg`, `apple-touch-icon.png`, `og.png` | Icoon in het tabblad, icoon op het beginscherm en de afbeelding bij het delen van een link |
+| `beeldmerk.svg` | Het beeldmerk: "BY" in wit op een groene tegel (letters als paden, geen lettertype nodig). Gebruikt in de footer en op Over ons |
+| `favicon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-512.png`, `og.png` | Het beeldmerk als icoon in het tabblad en op het beginscherm, en de afbeelding bij het delen van een link |
 | Meting | GoatCounter zonder cookies, dashboard op easyby.goatcounter.com. De naam staat in `<meta name="goatcounter">` op elke pagina; leeg maken zet de meting uit |
 | `sitemap.xml`, `robots.txt`, `llms.txt` | Voor zoekmachines en AI-assistenten: welke pagina's er zijn, wat ze mogen lezen, en een korte uitleg over EasyBY |
 | `tokens.css` | De EasyBY-huisstijl (kleuren, lettertype, vormen). Pas de huisstijl alleen hier aan |
