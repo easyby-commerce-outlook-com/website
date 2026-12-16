@@ -16,7 +16,9 @@ blok met gegevens tussen <!--- en --->, daaronder de HTML van het artikel zelf:
                                     afbeelding zelf maak je met tools/afbeelding.py
       "verwant": ["ai-vindbaarheid"],  (optioneel) artikelen voor "Lees ook", vóór die met hetzelfde onderwerp
       "bronnen": [["Naam van de bron", "https://…"]],
-      "cta": "ai-scan"              blok onderaan: "ai-scan" of "tijdwinst"
+      "cta": "ai-scan"              blokken halverwege en onderaan: "ai-scan" of "tijdwinst".
+                                    Halverwege komt het blok vóór het middelste tussenkopje; zet
+                                    <!-- cta --> in de tekst voor een eigen plek, of <!-- geen cta -->
     }
     --->
 
@@ -54,6 +56,41 @@ CTA = {
                   'In een gratis bedrijfsbezoek, op locatie of online, zoeken we uit welk werk je kunt automatiseren en wat het oplevert.',
                   'Meer over Tijdwinst', 'tijdwinst.html'),
 }
+
+
+# Blok halverwege de tekst: (label, kop, tekst, knop, doel, tweede link, tweede doel)
+TUSSEN_CTA = {
+    'ai-scan': ('Gratis mini-scan', 'Noemt AI jouw winkel al?',
+                'Vraag de gratis mini-scan aan. Binnen 3 werkdagen weet je of AI je noemt, en of klopt wat het over je vertelt.',
+                'Check het gratis', 'mini-scan.html', 'Bekijk een voorbeeldrapport', 'voorbeeldrapport.html'),
+    'tijdwinst': ('Gratis bedrijfsbezoek', 'Wat kosten jouw tijdlekken?',
+                  'In een gratis bedrijfsbezoek, op locatie of online, zetten we je tijdlekken op een rij, met wat ze je per jaar kosten.',
+                  'Plan een bedrijfsbezoek', 'tijdwinst.html', 'Bekijk een voorbeeldrapport', 'voorbeeldrapport.html'),
+}
+
+
+def tussen_cta(tekst, soort, p):
+    """Zet een blok halverwege de tekst: op de plek van <!-- cta --> als die er staat,
+    anders vóór het tussenkopje (h2) dat het dichtst bij het midden van de tekst ligt.
+    Met <!-- geen cta --> in de tekst komt er geen blok."""
+    if '<!-- geen cta -->' in tekst:
+        return tekst.replace('<!-- geen cta -->', '')
+    c = TUSSEN_CTA[soort]
+    blok = ('<aside class="tussen-cta" aria-label="%s">\n'
+            '  <div class="streepjes" aria-hidden="true"><i></i><i></i><i></i><i></i></div>\n'
+            '  <span class="label label--green">%s</span>\n'
+            '  <p class="tussen-cta__kop">%s</p>\n'
+            '  <p>%s</p>\n'
+            '  <p class="tussen-cta__knoppen"><a class="btn btn--ink" href="%s%s">%s</a> <a class="tussen-cta__link" href="%s%s">%s</a></p>\n'
+            '</aside>\n') % (c[0], c[0], c[1], c[2], p, c[4], c[3], p, c[6], c[5])
+    if '<!-- cta -->' in tekst:
+        return tekst.replace('<!-- cta -->', blok, 1)
+    koppen = [m.start() for m in re.finditer(r'<h2 id=', tekst)][1:]
+    if not koppen:
+        return tekst
+    midden = len(tekst) / 2
+    plek = min(koppen, key=lambda i: abs(i - midden))
+    return tekst[:plek] + blok + '\n' + tekst[plek:]
 
 
 def vandaag():
@@ -170,6 +207,7 @@ def maak_artikel(a, gepubliceerd):
     p = '../../'
     a = dict(a, tekst=zonder_geplande_links(a['tekst'], gepubliceerd))
     inhoud = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', a['tekst'])
+    a['tekst'] = tussen_cta(a['tekst'], a['cta'], p)
     c = CTA[a['cta']]
     bronnen = ''
     if a['bronnen']:
