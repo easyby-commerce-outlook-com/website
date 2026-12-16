@@ -1042,3 +1042,15 @@ body { text-wrap: pretty; }
 .blogkaart h3 a { color: inherit; text-decoration: none; }
 .blogkaart h3 a::after { content: ""; position: absolute; inset: 0; }
 @media print { .lees-ook { display: none; } }
+
+/* ── Blog: blok halverwege de tekst ── */
+.artikel__tekst .tussen-cta { margin-block: var(--space-2xl); padding: var(--space-xl); background: var(--color-sand); border: var(--line-hair) solid var(--color-sand-line); border-radius: var(--radius-tile); display: grid; gap: var(--space-sm); justify-items: start; }
+.artikel__tekst .tussen-cta > * + * { margin-top: 0; }
+.tussen-cta .streepjes { width: 120px; margin-bottom: var(--space-2xs); }
+.tussen-cta__kop { font-size: var(--text-xl); font-weight: var(--weight-bold); line-height: 1.2; letter-spacing: var(--tracking-display); }
+.tussen-cta p:not(.tussen-cta__kop):not(.tussen-cta__knoppen) { color: var(--color-ink-2); max-width: 52ch; }
+.tussen-cta__knoppen { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-sm) var(--space-lg); margin-top: var(--space-xs) !important; }
+.artikel__tekst .tussen-cta__link { color: var(--color-ink); font-size: var(--text-sm); font-weight: var(--weight-semibold); }
+.artikel__tekst .tussen-cta .btn--ink { color: var(--color-on-dark); text-decoration: none; }
+@media (max-width: 40rem) { .artikel__tekst .tussen-cta { padding: var(--space-lg); } }
+@media print { .tussen-cta { display: none; } }
