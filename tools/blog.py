@@ -20,6 +20,9 @@ blok met gegevens tussen <!--- en --->, daaronder de HTML van het artikel zelf:
     }
     --->
 
+Op de gewone pagina's (zoals tijdwinst.html) kan een blok met een link naar een artikel
+pas verschijnen als het artikel er is: zie schakel_paginablokken hieronder.
+
 Draaien:  python3 tools/blog.py
 Het script maakt blog/index.html, blog/<slug>/index.html, blog/feed.xml en werkt het
 blogdeel van sitemap.xml en llms.txt bij. Artikelen met een datum in de toekomst
@@ -301,6 +304,33 @@ def vervang_blok(bestand, nieuw, begin, eind):
     open(pad, 'w', encoding='utf-8').write(t[:i] + '\n' + nieuw + t[j:])
 
 
+def schakel_paginablokken(gepubliceerd):
+    """Zet blokken op de gewone pagina's aan of uit, afhankelijk van of een artikel al verschenen is.
+
+    Een blok dat naar een artikel linkt, staat in de pagina als
+        <!-- artikel:<slug>
+        ...HTML...
+        -->
+    zolang het artikel nog niet verschenen is (dan staat het als commentaar, zonder link),
+    en als
+        <!-- artikel:<slug> -->
+        ...HTML...
+        <!-- /artikel:<slug> -->
+    zodra het verschenen is. Schrijf zelf de eerste vorm; het script wisselt."""
+    klaar = {a['slug'] for a in gepubliceerd}
+    aan = re.compile(r'<!-- artikel:([a-z0-9-]+) -->(.*?)<!-- /artikel:\1 -->', re.S)
+    uit = re.compile(r'<!-- artikel:([a-z0-9-]+)\n(.*?)-->', re.S)
+    for naam in sorted(os.listdir(ROOT)):
+        if not naam.endswith('.html'):
+            continue
+        pad = os.path.join(ROOT, naam)
+        t = open(pad, encoding='utf-8').read()
+        n = aan.sub(lambda m: m.group(0) if m.group(1) in klaar else '<!-- artikel:%s\n%s-->' % (m.group(1), m.group(2).lstrip('\n')), t)
+        n = uit.sub(lambda m: '<!-- artikel:%s -->\n%s<!-- /artikel:%s -->' % (m.group(1), m.group(2), m.group(1)) if m.group(1) in klaar else m.group(0), n)
+        if n != t:
+            open(pad, 'w', encoding='utf-8').write(n)
+
+
 def main():
     nu = vandaag()
     alle = lees_artikelen()
@@ -310,6 +340,7 @@ def main():
             shutil.rmtree(os.path.join(ROOT, 'blog', a['slug']), ignore_errors=True)
     for a in gepubliceerd:
         maak_artikel(a, gepubliceerd)
+    schakel_paginablokken(gepubliceerd)
     beschrijving = maak_overzicht(gepubliceerd)
     maak_feed(gepubliceerd, beschrijving)
     laatste = max([a['bijgewerkt'] for a in gepubliceerd] or [nu.isoformat()])
