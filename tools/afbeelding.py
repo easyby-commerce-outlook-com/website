@@ -33,7 +33,7 @@ def main():
     os.makedirs(doel, exist_ok=True)
     for breed in (1536, 800):
         pad = os.path.join(doel, '%s-%d.webp' % (slug, breed))
-        bijgesneden(img, breed, breed * 9 // 16).save(pad, 'WEBP', quality=78, method=6)
+        bijgesneden(img, breed, breed * 9 // 16).save(pad, 'WEBP', quality=70, method=6)
         print(pad, os.path.getsize(pad) // 1024, 'kB')
     pad = os.path.join(doel, '%s-og.jpg' % slug)
     bijgesneden(img, 1200, 630).save(pad, 'JPEG', quality=82, optimize=True, progressive=True)
