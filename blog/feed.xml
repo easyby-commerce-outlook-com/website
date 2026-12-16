@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Blog van EasyBY</title>
+    <link>https://easy-by.nl/blog/</link>
+    <atom:link href="https://easy-by.nl/blog/feed.xml" rel="self" type="application/rss+xml"/>
+    <description>Praktische uitleg voor ondernemers over AI-vindbaarheid (gevonden worden in ChatGPT, Gemini en Google) en over werk automatiseren.</description>
+    <language>nl-nl</language>
+    <item>
+      <title>AI-vindbaarheid: zo vinden klanten je winkel via ChatGPT, Gemini en Google</title>
+      <link>https://easy-by.nl/blog/ai-vindbaarheid/</link>
+      <guid>https://easy-by.nl/blog/ai-vindbaarheid/</guid>
+      <pubDate>Wed, 16 Dec 2026 09:00:00 +0100</pubDate>
+      <description>Wat AI-vindbaarheid is, hoe AI kiest welke bedrijven het noemt, en zeven dingen die je vandaag kunt doen.</description>
+    </item>
+  </channel>
+</rss>

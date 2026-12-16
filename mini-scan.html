@@ -3,8 +3,9 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Gratis mini-scan · EasyBY</title>
+  <title>Gratis mini-scan: noemt AI jouw winkel? · EasyBY</title>
   <meta name="description" content="Vraag een gratis mini-scan aan: zie of AI jouw winkel noemt en of klopt wat het vertelt.">
+  <link rel="canonical" href="https://easy-by.nl/mini-scan.html">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
@@ -14,7 +15,7 @@
   <meta property="og:type" content="website">
   <meta property="og:locale" content="nl_NL">
   <meta property="og:site_name" content="EasyBY">
-  <meta property="og:title" content="Gratis mini-scan · EasyBY">
+  <meta property="og:title" content="Gratis mini-scan: noemt AI jouw winkel?">
   <meta property="og:description" content="Vraag een gratis mini-scan aan: zie of AI jouw winkel noemt en of klopt wat het vertelt.">
   <meta property="og:url" content="https://easy-by.nl/mini-scan.html">
   <meta property="og:image" content="https://easy-by.nl/og.png">
@@ -33,6 +34,7 @@
         <a href="tijdwinst.html">Tijdwinst</a>
         <a href="ai-scan.html"><span class="nobr">AI-scan</span></a>
         <a href="voorbeeldrapport.html">Voorbeeldrapport</a>
+        <a href="blog/index.html">Blog</a>
         <a href="over-ons.html">Over ons</a>
       </nav>
       <a class="btn btn--ink btn--sm nav__cta" href="mini-scan.html">Gratis mini-scan</a>
@@ -42,6 +44,7 @@
           <a href="tijdwinst.html">Tijdwinst</a>
           <a href="ai-scan.html"><span class="nobr">AI-scan</span></a>
           <a href="voorbeeldrapport.html">Voorbeeldrapport</a>
+          <a href="blog/index.html">Blog</a>
           <a href="over-ons.html">Over ons</a>
           <a class="btn btn--ink" href="mini-scan.html">Gratis mini-scan</a>
         </nav>
@@ -91,6 +94,12 @@
               <button class="btn btn--ink" type="submit">Mini-scan aanvragen</button>
               <p class="form-note">Je mailprogramma opent met je aanvraag erin.</p>
             </div>
+            <!-- MOCK: contactgegevens zijn voorbeeldwaarden -->
+            <div class="terugval" id="ms-terugval" role="status" hidden>
+              <p><strong>Opende er geen mailprogramma?</strong> Kopieer je aanvraag en mail hem naar <a href="mailto:hallo@easy-by.nl">hallo@easy-by.nl</a>.</p>
+              <textarea id="ms-tekst" rows="6" readonly aria-label="Je aanvraag als tekst"></textarea>
+              <button class="btn btn--line btn--sm" type="button" id="ms-kopieer">Kopieer aanvraag</button>
+            </div>
           </form>
         </div>
         <ol class="timeline" aria-label="Zo werkt de mini-scan">
@@ -137,6 +146,7 @@
           <h2>EasyBY</h2>
           <ul>
             <li><a href="voorbeeldrapport.html">Voorbeeldrapport</a></li>
+            <li><a href="blog/index.html">Blog</a></li>
             <li><a href="over-ons.html">Over ons</a></li>
             <li><a href="over-ons.html#contact">Contact</a></li>
             <li><a href="mini-scan.html">Gratis <span class="nobr">mini-scan</span></a></li>
@@ -146,6 +156,7 @@
           <h2>Klanten</h2>
           <ul>
             <li><a href="inloggen.html">Inloggen</a></li>
+            <li><a href="privacy.html">Privacy</a></li>
           </ul>
         </div>
       </div>
@@ -167,8 +178,21 @@
           'Website: ' + (d.get('website') || '-'),
           'E-mail: ' + d.get('email')
         ];
-        window.location.href = 'mailto:hallo@easy-by.nl?subject=' + encodeURIComponent('Aanvraag gratis mini-scan: ' + d.get('winkel')) +
+        var onderwerp = 'Aanvraag gratis mini-scan: ' + d.get('winkel');
+        window.location.href = 'mailto:hallo@easy-by.nl?subject=' + encodeURIComponent(onderwerp) +
           '&body=' + encodeURIComponent(regels.join('\n'));
+        // Terugval voor wie geen mailprogramma heeft (vaak op telefoon of werkcomputer).
+        var vak = document.getElementById('ms-terugval');
+        document.getElementById('ms-tekst').value = onderwerp + '\n\n' + regels.join('\n');
+        vak.hidden = false;
+      });
+      var knop = document.getElementById('ms-kopieer');
+      knop.addEventListener('click', function () {
+        var veld = document.getElementById('ms-tekst');
+        veld.select();
+        var klaar = function () { knop.textContent = 'Gekopieerd'; };
+        if (navigator.clipboard) navigator.clipboard.writeText(veld.value).then(klaar, function () { document.execCommand('copy'); klaar(); });
+        else { document.execCommand('copy'); klaar(); }
       });
     })();
   </script>

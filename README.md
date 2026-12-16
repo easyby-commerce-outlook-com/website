@@ -13,6 +13,9 @@ Statische HTML en CSS, zonder build-stap of server-code.
 | `ai-scan.html` | Dienst AI-scan (AI-vindbaarheid): wat we meten, werkwijze in vijf stappen, prijzen |
 | `klantenservice.html` | De klantenservice-automatisering, als voorbeeld van Tijdwinst |
 | `voorbeeldrapport.html` | Voorblad en samenvatting van een AI-scanrapport en een Tijdwinstrapport, gevuld met voorbeelddata |
+| `blog/` | De blog: `blog/index.html` (overzicht), een map per artikel (`blog/<slug>/index.html`) en `blog/feed.xml` (RSS). Gemaakt met `tools/blog.py`, niet met de hand aanpassen |
+| `tools/blog.py`, `tools/blog-artikelen/` | Maakt de blogpagina's uit de artikelteksten. Nieuw artikel: tekst in `tools/blog-artikelen/<slug>.html`, een blok in `ARTIKELEN` in het script, `python3 tools/blog.py` draaien, en het adres toevoegen aan `sitemap.xml` en `llms.txt`. Menu en footer komen uit `over-ons.html`: draai het script opnieuw als die veranderen |
+| `privacy.html` | Privacyverklaring (concept, laten nakijken) |
 | `inloggen.html` | Naam van de winkel invullen, door naar het bord. Het inloggen zelf gebeurt op het bord |
 | `archief/` | Weggehaalde blokken om later terug te zetten (geen pagina's van de site). Nu: `waarom-nu.html` |
 | `404.html` | Pagina voor adressen die niet bestaan (absolute paden, want GitHub Pages toont hem op elk adres) |
@@ -32,5 +35,6 @@ Bekijken: open `index.html` in de browser.
 
 
 - Contactgegevens: `hallo@easy-by.nl` en `06 00 00 00 00` zijn voorbeeldwaarden (zoek op `MOCK`).
-- Het mini-scanformulier opent het mailprogramma van de bezoeker (mailto); er is geen externe formulierdienst.
+- Het mini-scanformulier opent het mailprogramma van de bezoeker (mailto); er is geen externe formulierdienst. Opent er niets, dan kan de bezoeker de aanvraag kopiëren en zelf mailen.
+- De privacyverklaring en het eerste blogartikel zijn concepten (zoek op `CONCEPT`).
 - De namen en cijfers in de rapportvoorbeelden zijn voorbeelddata.
