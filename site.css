@@ -1027,7 +1027,7 @@ body { text-wrap: pretty; }
 .inhoud ol { list-style: none; padding: 0; margin: var(--space-sm) 0 0; display: grid; gap: var(--space-xs); }
 .inhoud a { color: var(--color-ink-2); text-decoration: none; }
 .inhoud a:hover { color: var(--color-ink); text-decoration: underline; text-decoration-color: var(--color-green); }
-@media (max-width: 60rem) { .artikel { grid-template-columns: minmax(0, 1fr); } .inhoud { display: none; } }
+@media (max-width: 64rem) { .artikel { grid-template-columns: minmax(0, 1fr); } .inhoud { display: none; } }
 @media (max-width: 40rem) { .artikel__cta { padding: var(--space-lg); } }
 @media print { .inhoud, .artikel__cta { display: none; } }
 
@@ -1036,6 +1036,12 @@ body { text-wrap: pretty; }
 .blogkaart__beeld { display: block; width: calc(100% + 2 * var(--space-xl)); max-width: none; margin: 0 calc(-1 * var(--space-xl)) var(--space-xs); aspect-ratio: 16 / 9; height: auto; object-fit: cover; background: var(--color-surface); }
 @media (max-width: 40rem) { .blogkaart__beeld { width: calc(100% + 2 * var(--space-lg)); margin-inline: calc(-1 * var(--space-lg)); } }
 .artikel__beeld { margin: var(--space-xl) 0 0; max-width: 46rem; }
+/* Met foto: titel links, foto rechts in dezelfde kolom als de inhoudsopgave eronder */
+.artikel-kop { align-items: center; }
+.artikel-kop h1 { font-size: clamp(2.25rem, 3.4vw, 3.25rem); }
+.artikel-kop .artikel__meta { margin-bottom: 0; }
+.artikel-kop .artikel__beeld { margin: 0; max-width: none; }
+@media (max-width: 64rem) { .artikel-kop { row-gap: 0; } .artikel-kop h1 { font-size: var(--text-display-s); } .artikel-kop .artikel__beeld { margin-top: var(--space-xl); max-width: 46rem; } }
 .artikel__beeld img { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; border-radius: var(--radius-tile); box-shadow: var(--shadow-md); }
 .lees-ook h2 { font-size: var(--text-2xl); margin-bottom: var(--space-xl); }
 .blogkaart h3 { font-size: var(--text-title); line-height: 1.25; }
