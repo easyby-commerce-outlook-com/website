@@ -2,5 +2,6 @@
 User-agent: *
 Allow: /
 Disallow: /archief/
+Disallow: /tools/
 
 Sitemap: https://easy-by.nl/sitemap.xml

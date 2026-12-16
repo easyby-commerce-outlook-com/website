@@ -9,7 +9,13 @@
 - [Gratis mini-scan](https://easy-by.nl/mini-scan.html): een eerste blik op hoe AI je winkel noemt en of het klopt, binnen 3 werkdagen per mail.
 - [Klantenservice](https://easy-by.nl/klantenservice.html): kant-en-klare automatisering die klantenservice-mail sorteert, de bestelling erbij zoekt en een antwoord klaarzet.
 
+## Blog
+
+- [AI-vindbaarheid: zo vinden klanten je winkel via ChatGPT, Gemini en Google](https://easy-by.nl/blog/ai-vindbaarheid/): wat AI-vindbaarheid is, hoe AI kiest welke bedrijven het noemt, en een checklist voor ondernemers.
+- [Alle artikelen](https://easy-by.nl/blog/)
+
 ## Meer
 
 - [Voorbeeldrapport](https://easy-by.nl/voorbeeldrapport.html): voorblad en samenvatting van een AI-scanrapport en een Tijdwinstrapport, met voorbeelddata.
 - [Over ons](https://easy-by.nl/over-ons.html): wie EasyBY is en waarom.
+- [Privacyverklaring](https://easy-by.nl/privacy.html)
