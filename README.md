@@ -13,8 +13,11 @@ Statische HTML en CSS, zonder build-stap of server-code.
 | `ai-scan.html` | Dienst AI-scan (AI-vindbaarheid): wat we meten, werkwijze in vijf stappen, prijzen |
 | `klantenservice.html` | De klantenservice-automatisering, als voorbeeld van Tijdwinst |
 | `voorbeeldrapport.html` | Voorblad en samenvatting van een AI-scanrapport en een Tijdwinstrapport, gevuld met voorbeelddata |
-| `blog/` | De blog: `blog/index.html` (overzicht), een map per artikel (`blog/<slug>/index.html`) en `blog/feed.xml` (RSS). Gemaakt met `tools/blog.py`, niet met de hand aanpassen |
-| `tools/blog.py`, `tools/blog-artikelen/` | Maakt de blogpagina's uit de artikelteksten. Nieuw artikel: tekst in `tools/blog-artikelen/<slug>.html`, een blok in `ARTIKELEN` in het script, `python3 tools/blog.py` draaien, en het adres toevoegen aan `sitemap.xml` en `llms.txt`. Menu en footer komen uit `over-ons.html`: draai het script opnieuw als die veranderen |
+| `blog/` | De blog: `blog/index.html` (overzicht), een map per artikel (`blog/<slug>/index.html`) en `blog/feed.xml` (RSS). Gemaakt door `tools/blog.py`: niet met de hand aanpassen |
+| `tools/blog-artikelen/` | De artikelen: één bestand per artikel, met bovenaan een gegevensblok (titel, samenvatting, onderwerp, publicatiedatum, verwante artikelen, bronnen, afbeelding). Uitleg bovenin `tools/blog.py` |
+| `tools/blog.py` | Maakt de blogpagina's, "Lees ook" per artikel, de RSS-feed en het blogdeel van `sitemap.xml` en `llms.txt`. Artikelen met een datum in de toekomst slaat het over |
+| `tools/afbeelding.py` | Maakt van één foto de blogafbeeldingen in `beeld/blog/` (16:9 in twee formaten, plus 1200 × 630 voor het delen) |
+| `.github/workflows/blog-planning.yml` | Draait `tools/blog.py` elke ochtend om 06:17 (en na elke wijziging in de artikelen) en zet het resultaat op `main`. Zo verschijnt een gepland artikel vanzelf op de publicatiedatum |
 | `privacy.html` | Privacyverklaring (concept, laten nakijken) |
 | `inloggen.html` | Naam van de winkel invullen, door naar het bord. Het inloggen zelf gebeurt op het bord |
 | `archief/` | Weggehaalde blokken om later terug te zetten (geen pagina's van de site). Nu: `waarom-nu.html` |
@@ -30,6 +33,14 @@ Statische HTML en CSS, zonder build-stap of server-code.
 | `fonts/` | Public Sans (SIL Open Font License, zie `fonts/OFL.txt`) |
 
 Bekijken: open `index.html` in de browser.
+
+## Een blogartikel toevoegen of plannen
+
+1. Kopieer een bestand uit `tools/blog-artikelen/` naar `tools/blog-artikelen/<slug>.html` (de slug wordt het adres: `easy-by.nl/blog/<slug>/`).
+2. Vul het gegevensblok in. `datum` is de publicatiedatum: ligt die in de toekomst, dan is het artikel gepland.
+3. Link in de tekst naar andere artikelen met `../<slug>/index.html` en naar pagina's van de site met `../../<pagina>.html`. Een link naar een artikel dat nog niet verschenen is, laat het script weg tot het verschijnt.
+4. Afbeelding (optioneel): `python3 tools/afbeelding.py <foto> <slug>` en zet `"afbeelding": "<omschrijving>"` in het gegevensblok.
+5. Draai `python3 tools/blog.py` en maak een pull request. Na de merge verschijnt het artikel op de publicatiedatum.
 
 ## Nog in te vullen
 

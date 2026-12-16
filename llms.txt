@@ -11,8 +11,10 @@
 
 ## Blog
 
-- [AI-vindbaarheid: zo vinden klanten je winkel via ChatGPT, Gemini en Google](https://easy-by.nl/blog/ai-vindbaarheid/): wat AI-vindbaarheid is, hoe AI kiest welke bedrijven het noemt, en een checklist voor ondernemers.
+<!-- blog: begin (tools/blog.py) -->
+- [AI-vindbaarheid: zo vinden klanten je winkel via ChatGPT, Gemini en Google](https://easy-by.nl/blog/ai-vindbaarheid/): Wat AI-vindbaarheid is, hoe AI kiest welke bedrijven het noemt, en zeven dingen die je vandaag kunt doen.
 - [Alle artikelen](https://easy-by.nl/blog/)
+<!-- blog: eind -->
 
 ## Meer
 
