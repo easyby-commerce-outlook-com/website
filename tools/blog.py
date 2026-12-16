@@ -227,15 +227,17 @@ def maak_artikel(a, gepubliceerd):
         bijgewerkt = ' · bijgewerkt <time datetime="%s">%s</time>' % (a['bijgewerkt'], datumtekst(a['bijgewerkt']))
     beeld = ''
     if a['heeft_beeld']:
-        beeld = '\n        <figure class="artikel__beeld">%s</figure>' % beeld_html(a, p, '(max-width: 50rem) 100vw, 736px', '', 'eager')
+        beeld = '\n        <figure class="artikel__beeld">%s</figure>' % beeld_html(a, p, '(max-width: 64rem) 100vw, 512px', '', 'eager')
     main = '''<main>
     <section class="intro">
-      <div class="container">
+      <div class="container{kopklasse}">
+        <div class="artikel-kop__tekst">
         <nav class="kruimelpad" aria-label="Kruimelpad"><ol><li><a href="{p}index.html">Home</a></li><li><a href="{p}blog/index.html">Blog</a></li><li aria-current="page">{onderwerp}</li></ol></nav>
         <span class="label label--green eyebrow">{onderwerp}</span>
         <h1>{titel}</h1>
         <p class="lead">{kort}</p>
-        <p class="artikel__meta"><time datetime="{datum}">{datumtekst}</time>{bijgewerkt} · {leestijd} min lezen · De vennoten van EasyBY</p>{beeld}
+        <p class="artikel__meta"><time datetime="{datum}">{datumtekst}</time>{bijgewerkt} · {leestijd} min lezen · De vennoten van EasyBY</p>
+        </div>{beeld}
       </div>
     </section>
     <section class="section">
@@ -258,7 +260,7 @@ def maak_artikel(a, gepubliceerd):
     </section>
 {verder}  </main>'''.format(p=p, onderwerp=html.escape(a['onderwerp']), titel=html.escape(a['titel']), kort=html.escape(a['kort']),
                             datum=a['datum'], datumtekst=datumtekst(a['datum']), bijgewerkt=bijgewerkt, leestijd=a['leestijd'],
-                            beeld=beeld, tekst=a['tekst'], c0=c[0], c1=c[1], c2=c[2], c3=c[3], bronnen=bronnen,
+                            beeld=beeld, kopklasse=' artikel artikel-kop' if a['heeft_beeld'] else '', tekst=a['tekst'], c0=c[0], c1=c[1], c2=c[2], c3=c[3], bronnen=bronnen,
                             inhoud='\n'.join('            <li><a href="#%s">%s</a></li>' % x for x in inhoud), verder=verder_html)
     ogbeeld = '%s/beeld/blog/%s-og.jpg' % (SITE, a['slug']) if a['heeft_beeld'] else SITE + '/og.png'
     ld = {'@context': 'https://schema.org', '@graph': [
@@ -270,7 +272,7 @@ def maak_artikel(a, gepubliceerd):
     extra = ('  <meta property="article:published_time" content="%s">\n  <meta property="article:modified_time" content="%s">\n'
              % (a['datum'], a['bijgewerkt']))
     if a['heeft_beeld']:
-        extra += '  <link rel="preload" as="image" href="%sbeeld/blog/%s-800.webp" imagesrcset="%sbeeld/blog/%s-800.webp 800w, %sbeeld/blog/%s-1536.webp 1536w" imagesizes="(max-width: 50rem) 100vw, 736px">\n' % ((p, a['slug']) * 3)
+        extra += '  <link rel="preload" as="image" href="%sbeeld/blog/%s-800.webp" imagesrcset="%sbeeld/blog/%s-800.webp 800w, %sbeeld/blog/%s-1536.webp 1536w" imagesizes="(max-width: 64rem) 100vw, 512px">\n' % ((p, a['slug']) * 3)
     doel = os.path.join(ROOT, 'blog', a['slug'])
     os.makedirs(doel, exist_ok=True)
     open(os.path.join(doel, 'index.html'), 'w', encoding='utf-8').write(
