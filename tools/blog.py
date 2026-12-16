@@ -32,6 +32,7 @@ worden overgeslagen; .github/workflows/blog-planning.yml draait het script elke
 ochtend, zodat een gepland artikel vanzelf verschijnt. Menu en footer komen uit
 over-ons.html: draai het script opnieuw als die veranderen.
 """
+import hashlib
 import html
 import json
 import os
@@ -137,6 +138,8 @@ def lees_artikelen():
 # ── Sjabloon: kop, menu en footer uit over-ons.html ──
 SJABLOON = open(os.path.join(ROOT, 'over-ons.html'), encoding='utf-8').read()
 _kop_eind = SJABLOON.index('</head>')
+# Versie van site.css in de link, zodat browsers na een stijlwijziging niet de oude versie tonen.
+CSS_VERSIE = hashlib.sha1(open(os.path.join(ROOT, 'site.css'), 'rb').read()).hexdigest()[:8]
 _main_begin = SJABLOON.index('<main>')
 _main_eind = SJABLOON.index('</main>') + len('</main>')
 
@@ -157,7 +160,7 @@ def pagina(p, titel, ogtitel, beschrijving, url, ogtype, ld, main, ogbeeld=None,
     kop = kop.replace('og:type" content="website"', 'og:type" content="%s"' % ogtype)
     if ogbeeld:
         kop = kop.replace(SITE + '/og.png', ogbeeld)
-    kop = met_prefix(kop, p)
+    kop = met_prefix(kop, p).replace('site.css"', 'site.css?v=%s"' % CSS_VERSIE)
     kop += '  <link rel="alternate" type="application/rss+xml" title="Blog van EasyBY" href="%s/blog/feed.xml">\n' % SITE
     kop += extra_kop
     kop += '  <script type="application/ld+json">\n' + json.dumps(ld, ensure_ascii=False, indent=2) + '\n  </script>\n'
@@ -224,7 +227,7 @@ def maak_artikel(a, gepubliceerd):
         bijgewerkt = ' · bijgewerkt <time datetime="%s">%s</time>' % (a['bijgewerkt'], datumtekst(a['bijgewerkt']))
     beeld = ''
     if a['heeft_beeld']:
-        beeld = '\n        <figure class="artikel__beeld">%s</figure>' % beeld_html(a, p, '(max-width: 90rem) 100vw, 1312px', '', 'eager')
+        beeld = '\n        <figure class="artikel__beeld">%s</figure>' % beeld_html(a, p, '(max-width: 50rem) 100vw, 736px', '', 'eager')
     main = '''<main>
     <section class="intro">
       <div class="container">
@@ -267,7 +270,7 @@ def maak_artikel(a, gepubliceerd):
     extra = ('  <meta property="article:published_time" content="%s">\n  <meta property="article:modified_time" content="%s">\n'
              % (a['datum'], a['bijgewerkt']))
     if a['heeft_beeld']:
-        extra += '  <link rel="preload" as="image" href="%sbeeld/blog/%s-800.webp" imagesrcset="%sbeeld/blog/%s-800.webp 800w, %sbeeld/blog/%s-1536.webp 1536w" imagesizes="(max-width: 90rem) 100vw, 1312px">\n' % ((p, a['slug']) * 3)
+        extra += '  <link rel="preload" as="image" href="%sbeeld/blog/%s-800.webp" imagesrcset="%sbeeld/blog/%s-800.webp 800w, %sbeeld/blog/%s-1536.webp 1536w" imagesizes="(max-width: 50rem) 100vw, 736px">\n' % ((p, a['slug']) * 3)
     doel = os.path.join(ROOT, 'blog', a['slug'])
     os.makedirs(doel, exist_ok=True)
     open(os.path.join(doel, 'index.html'), 'w', encoding='utf-8').write(
