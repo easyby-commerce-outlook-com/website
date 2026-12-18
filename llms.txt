@@ -12,6 +12,7 @@
 ## Blog
 
 <!-- blog: begin (tools/blog.py) -->
+- [Google Bedrijfsprofiel optimaliseren: checklist voor Google Maps en AI](https://easy-by.nl/blog/google-bedrijfsprofiel/): Je bedrijfsprofiel is de bron die Google, Maps en AI het eerst raadplegen. Zo zet je het in een uur op orde.
 - [Google AI-modus: wat betekent het voor jouw winkel of bedrijf?](https://easy-by.nl/blog/google-ai-modus/): Wat de AI-modus van Google is, hoe hij lokale bedrijven kiest, en wat je doet om erin te komen. Met een checklist.
 - [AI-vindbaarheid: zo vinden klanten je winkel via ChatGPT, Gemini en Google](https://easy-by.nl/blog/ai-vindbaarheid/): Wat AI-vindbaarheid is, hoe AI kiest welke bedrijven het noemt, en zeven dingen die je vandaag kunt doen.
 - [Alle artikelen](https://easy-by.nl/blog/)
